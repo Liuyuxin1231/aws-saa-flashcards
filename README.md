@@ -1,4 +1,6 @@
-# AWS SAA-C03 Flashcards
+# AWS SAA-C03 Flashcards 🐻🍯
+
+A fun, cozy way to study for the AWS Certified Solutions Architect – Associate (SAA-C03) exam: 988 cards in 19 topic decks, with a little honey bear who pops up to cheer you on every time you get one right.
 
 > **For personal study purposes only.**
 > This is my own study aid for the AWS Certified Solutions Architect – Associate (SAA-C03) exam.
@@ -9,7 +11,7 @@
 
 ## Use it
 
-Open the site link (GitHub Pages) in any browser. Cards are grouped into decks by exam topic (IAM, EC2, storage, VPC, S3, databases, and more). Progress is saved in your browser.
+Open [the flashcards](https://liuyuxin1231.github.io/aws-saa-flashcards/) in any browser. Cards are grouped into decks by exam topic (IAM, EC2, storage, VPC, S3, databases, and more). Progress is saved in your browser. Tap **Got it** (or answer a quiz question correctly) and the honey bear hops up with a cheer and a little honey. 🍯
 
 **Offline:** open the link once while online. A service worker (`sw.js`) saves a copy, so the cards still open with no connection. On a phone, use *Add to Home Screen* for app-like access.
 
