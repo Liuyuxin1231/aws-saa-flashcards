@@ -13,7 +13,7 @@
 /* Layout idea: fixed slim header, one snap-scrolling column, one card per screen. */
 :root{
   --bg:#e9ecf1; --card:#ffffff; --ink:#16202e; --muted:#586475; --line:#d3d9e2;
-  --accent:#b8500a; --accent-soft:#fbeadc; --good:#1c7748; --good-soft:#e2f3ea; --bad:#b0352a; --bad-soft:#fae6e3;
+  --accent:#a8600a; --accent-soft:#fcefd6; --good:#1c7748; --good-soft:#e2f3ea; --bad:#b0352a; --bad-soft:#fae6e3;
   --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
   --body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -21,13 +21,13 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0e131a; --card:#18202b; --ink:#e9edf2; --muted:#9ba7b6; --line:#2b3543;
-    --accent:#f29a55; --accent-soft:#3a2716; --good:#55c690; --good-soft:#15301f; --bad:#f08379; --bad-soft:#3a1b18;
+    --accent:#f0b04c; --accent-soft:#3a2a14; --good:#55c690; --good-soft:#15301f; --bad:#f08379; --bad-soft:#3a1b18;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0e131a; --card:#18202b; --ink:#e9edf2; --muted:#9ba7b6; --line:#2b3543;
-  --accent:#f29a55; --accent-soft:#3a2716; --good:#55c690; --good-soft:#15301f; --bad:#f08379; --bad-soft:#3a1b18;
+  --accent:#f0b04c; --accent-soft:#3a2a14; --good:#55c690; --good-soft:#15301f; --bad:#f08379; --bad-soft:#3a1b18;
   color-scheme:dark;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -159,12 +159,47 @@ body.athome .barrow,body.athome .chips{display:none}
 .dom-r span:last-child{font:500 12px var(--mono);color:var(--muted);text-align:right}
 .dom-r i{display:block;height:8px;background:var(--accent);border-radius:2px;opacity:.75}
 .fine{color:var(--muted);font-size:13.5px;margin:0}
+
+/* Honey bear: logo + "Got it" cheer */
+.bearlogo{width:40px;height:40px;flex:none}
+.bearmini{width:26px;height:26px;flex:none}
+#home h1{display:flex;align-items:center;gap:10px}
+#cheer{position:fixed;left:50%;bottom:16px;z-index:50;display:flex;align-items:flex-end;gap:6px;pointer-events:none;
+  transform:translate(-50%,150%);opacity:0;transition:transform .38s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+#cheer.show{transform:translate(-50%,0);opacity:1}
+#cheer .cb{width:84px;height:84px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+#cheer.show .cb{animation:hop .5s .25s 2 ease-in-out}
+#cheer .bubble{position:relative;margin-bottom:46px;background:var(--card);color:var(--ink);border:2px solid var(--accent);
+  border-radius:14px;padding:8px 12px;font:600 15px/1.25 var(--display);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+#cheer .bubble::after{content:"";position:absolute;left:-9px;bottom:10px;border:8px solid transparent;border-right-color:var(--accent);border-left:0}
+#cheer .bit{position:absolute;left:40px;bottom:70px;font-size:18px;opacity:0}
+#cheer.show .bit{animation:rise 1.3s ease-out forwards}
+#cheer.show .bit:nth-of-type(2){animation-delay:.12s}
+#cheer.show .bit:nth-of-type(3){animation-delay:.24s}
+@keyframes hop{50%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(1.1)}}
 </style>
 </head>
 <body class="athome">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bear" viewBox="0 0 120 120">
+<ellipse cx="60" cy="97" rx="27" ry="21" fill="#c98a4b"/>
+<circle cx="34" cy="28" r="14" fill="#b4733a"/><circle cx="86" cy="28" r="14" fill="#b4733a"/>
+<circle cx="34" cy="28" r="7" fill="#f1c79a"/><circle cx="86" cy="28" r="7" fill="#f1c79a"/>
+<circle cx="60" cy="50" r="32" fill="#c98a4b"/>
+<ellipse cx="60" cy="62" rx="15" ry="11" fill="#f3d3ab"/>
+<ellipse cx="60" cy="56.5" rx="5.5" ry="3.8" fill="#3b2616"/>
+<path d="M53.5 64.5q6.5 5.5 13 0" fill="none" stroke="#3b2616" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="47" cy="46" r="3.6" fill="#2b1a0e"/><circle cx="73" cy="46" r="3.6" fill="#2b1a0e"/>
+<circle cx="48.2" cy="44.8" r="1.1" fill="#fff"/><circle cx="74.2" cy="44.8" r="1.1" fill="#fff"/>
+<ellipse cx="38" cy="58" rx="5" ry="3" fill="#f1907f" opacity=".65"/><ellipse cx="82" cy="58" rx="5" ry="3" fill="#f1907f" opacity=".65"/>
+<ellipse cx="60" cy="101" rx="17" ry="14" fill="#e9a23b"/>
+<rect x="44" y="84" width="32" height="8" rx="4" fill="#cf8420"/>
+<path d="M47 90h26v3q-2 5-4 0-2 7-5 0-3 5-6 0-3 6-6 0-3 4-5 0z" fill="#f7c64f"/>
+<circle cx="42" cy="99" r="7.5" fill="#b4733a"/><circle cx="78" cy="99" r="7.5" fill="#b4733a"/>
+</symbol></svg>
 <header>
   <nav class="tabs" id="tabs" aria-label="Decks"><button class="tab" data-go="home" aria-current="true">All decks</button><button class="tab" data-go="basics" aria-current="false">Basics</button><button class="tab" data-go="iam" aria-current="false">IAM</button><button class="tab" data-go="ec2" aria-current="false">EC2</button><button class="tab" data-go="storage" aria-current="false">EBS · EFS · FSx</button><button class="tab" data-go="scaling" aria-current="false">ELB · Auto Scaling</button><button class="tab" data-go="s3" aria-current="false">S3</button><button class="tab" data-go="rds" aria-current="false">RDS · Aurora</button><button class="tab" data-go="nosql" aria-current="false">DynamoDB</button><button class="tab" data-go="vpc" aria-current="false">VPC</button><button class="tab" data-go="edge" aria-current="false">Route 53 · CloudFront</button><button class="tab" data-go="messaging" aria-current="false">SQS · SNS · Kinesis</button><button class="tab" data-go="containers" aria-current="false">Containers</button><button class="tab" data-go="serverless" aria-current="false">Serverless</button><button class="tab" data-go="migration" aria-current="false">Migration · DR</button><button class="tab" data-go="analytics" aria-current="false">Analytics · ML</button><button class="tab" data-go="security" aria-current="false">Security</button><button class="tab" data-go="monitoring" aria-current="false">Monitoring</button><button class="tab" data-go="governance" aria-current="false">Governance · Cost</button><button class="tab" data-go="review" aria-current="false">Mixed review</button></nav>
-  <div class="barrow"><select id="jump" aria-label="Jump to section"><option value="">Jump to…</option></select><div class="bar"><div id="fill"></div></div><span id="count"></span></div>
+  <div class="barrow"><svg class="bearmini" aria-hidden="true"><use href="#bear"/></svg><select id="jump" aria-label="Jump to section"><option value="">Jump to…</option></select><div class="bar"><div id="fill"></div></div><span id="count"></span></div>
   <div class="chips">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
     <button class="chip" data-f="todo" aria-pressed="false">Learning</button>
@@ -175,7 +210,7 @@ body.athome .barrow,body.athome .chips{display:none}
 </header>
 <main id="feed">
 <section id="home"><div class="w">
-  <h1>SAA-C03 flashcards</h1>
+  <h1><svg class="bearlogo" aria-hidden="true"><use href="#bear"/></svg>SAA-C03 flashcards</h1>
   <p class="lede">19 decks and 988 cards for the AWS Certified Solutions Architect Associate exam. Work through the decks in order, or jump to any topic.</p>
   <div class="overall"><div class="bar"><i id="allfill"></i></div><span id="alln">0 of 988 cards got</span></div>
   <button class="cont" id="cont" type="button" hidden></button>
@@ -14336,6 +14371,7 @@ body.athome .barrow,body.athome .chips{display:none}
 </div></section>
 </section>
 </main>
+<div id="cheer" aria-live="polite"><svg class="cb" aria-hidden="true"><use href="#bear"/></svg><span class="bit" style="--dx:-26px">🍯</span><span class="bit" style="--dx:4px">🐝</span><span class="bit" style="--dx:30px">💛</span><div class="bubble" id="cheermsg"></div></div>
 <script>
 (function(){
   var KEY='saa-cards-v1', st=null, ui={};
@@ -14413,6 +14449,15 @@ body.athome .barrow,body.athome .chips{display:none}
     while(el&&el.hidden) el=el.nextElementSibling;
     if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
   }
+
+  var cheers=['Great job! Have some honey 🍯','Sweet! 🍯','Bear-y good!','Honey earned! 🍯','You\'re on a roll!','Un-bee-lievable! 🐝','So sweet, keep going!','Hive five! 🐝'];
+  var cheerT=null;
+  function cheer(){
+    var el=$('cheer'); if(!el) return;
+    $('cheermsg').textContent=cheers[Math.floor(Math.random()*cheers.length)];
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    clearTimeout(cheerT); cheerT=setTimeout(function(){ el.classList.remove('show'); },1800);
+  }
   function grade(card){
     var ok=true;
     all('.opts li',card).forEach(function(li){
@@ -14426,6 +14471,7 @@ body.athome .barrow,body.athome .chips{display:none}
     v.className='verdict '+(ok?'y':'n');
     v.innerHTML=(ok?'Correct.':'Not quite. The reasoning is under each option.')+' <button class="retry" type="button">Try again</button>';
     card.querySelector('.opts').insertAdjacentElement('afterend',v);
+    if(ok) cheer();
   }
   function resetQuiz(card){
     card.classList.remove('done');
@@ -14445,7 +14491,7 @@ body.athome .barrow,body.athome .chips{display:none}
     }
     if(!card) return;
     if(t.parentNode.classList.contains('rate')){
-      st[card.id]=t.classList.contains('g')?'got':'again'; save(); paint(card); header(); next(card);
+      st[card.id]=t.classList.contains('g')?'got':'again'; save(); paint(card); header(); next(card); if(st[card.id]==='got') cheer();
     } else if(t.classList.contains('retry')){
       resetQuiz(card);
     } else if(t.classList.contains('check')){
